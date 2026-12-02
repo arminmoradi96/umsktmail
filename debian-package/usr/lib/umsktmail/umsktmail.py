@@ -15,7 +15,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 CONFIG = "/etc/umsktmail/config.ini"
 ALLOWED_SENDERS = "/etc/umsktmail/allowed_senders.txt"
 MAX_MESSAGES_PER_RUN = 20

@@ -1,7 +1,7 @@
 UMSKT-Mail Debian package
 =========================
 
-Install:       sudo apt install ./umsktmail_1.0.5_all.deb
+Install:       sudo apt install ./umsktmail_1.0.6_all.deb
 Reconfigure:   sudo dpkg-reconfigure umsktmail  (or: sudo umsktmail-reconfigure)
 Configuration: /etc/umsktmail/config.ini (mode 0640, root:umsktmail)
 Allowed senders: /etc/umsktmail/allowed_senders.txt (empty = everyone)

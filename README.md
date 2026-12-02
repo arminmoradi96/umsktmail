@@ -2,7 +2,7 @@
 
 Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP beantworten.
 
-**Version:** 1.0.5  
+**Version:** 1.0.6  
 **System:** Debian 13 (trixie), Python 3, systemd, debconf  
 **Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; auf GitHub veröffentlicht, nicht live getestet.
 
@@ -15,18 +15,18 @@ Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP bean
 
 ## Download und Installation
 
-Fertiges Paket: [umsktmail_1.0.5_all.deb](https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.5/umsktmail_1.0.5_all.deb) aus dem [Release v1.0.5](https://github.com/arminmoradi96/umsktmail/releases/tag/v1.0.5). Alle Versionen: [Releases](https://github.com/arminmoradi96/umsktmail/releases).
+Fertiges Paket: [umsktmail_1.0.6_all.deb](https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.6/umsktmail_1.0.6_all.deb) aus dem [Release v1.0.6](https://github.com/arminmoradi96/umsktmail/releases/tag/v1.0.6). Alle Versionen: [Releases](https://github.com/arminmoradi96/umsktmail/releases).
 
 ```bash
-wget https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.5/umsktmail_1.0.5_all.deb
-sudo apt install ./umsktmail_1.0.5_all.deb
+wget https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.6/umsktmail_1.0.6_all.deb
+sudo apt install ./umsktmail_1.0.6_all.deb
 ```
 
 ## Paket bauen
 
 ```bash
 bash build-deb.sh
-sudo apt install ./dist/umsktmail_1.0.5_all.deb
+sudo apt install ./dist/umsktmail_1.0.6_all.deb
 ```
 
 Zum erneuten Einrichten:
