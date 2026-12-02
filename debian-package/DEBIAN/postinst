@@ -45,6 +45,11 @@ PY
     db_stop
     systemctl daemon-reload >/dev/null 2>&1 || true
     systemctl enable --now umsktmail.timer >/dev/null 2>&1 || true
+    # Warn if the service user cannot run UMSKT (e.g. a program under /home).
+    if [ -n "$UMSKT_umskt_path" ] && ! runuser -u umsktmail -- test -x "$UMSKT_umskt_path" 2>/dev/null; then
+        echo "WARNUNG/WARNING: $UMSKT_umskt_path ist fuer den Benutzer umsktmail nicht ausfuehrbar / is not executable by user umsktmail." >&2
+        echo "  Tipp/Hint: nach /usr/local/bin/umskt kopieren, dann: sudo umsktmail-reconfigure" >&2
+    fi
     ;;
 esac
 exit 0

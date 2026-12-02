@@ -1,5 +1,11 @@
 # Änderungen / Changelog
 
+## 1.0.5
+
+- Klare Fehlermeldung im Log, wenn der Dienstbenutzer das UMSKT-Programm nicht erreichen kann (z. B. weil es unter `/home` liegt), mit Lösungshinweis statt nur „Permission denied“.
+- Installation und Neukonfiguration warnen sofort, wenn das UMSKT-Programm für den Dienstbenutzer nicht zugänglich ist.
+- Doku: Programm und Texte nicht im Home-Verzeichnis ablegen, sondern z. B. unter `/usr/local/bin` bzw. `/etc/umsktmail/`.
+
 ## 1.0.4
 
 - Serverzertifikate werden bei POP3 und STARTTLS geprüft (vorher verschlüsselt, aber ungeprüft).

@@ -15,7 +15,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 CONFIG = "/etc/umsktmail/config.ini"
 ALLOWED_SENDERS = "/etc/umsktmail/allowed_senders.txt"
 MAX_MESSAGES_PER_RUN = 20
@@ -105,6 +105,14 @@ def build_reply(cfg, msg, recipient, subject, body):
     return reply
 
 
+def access_hint(path):
+    """Explain a permission error: the service user cannot run UMSKT."""
+    hint = "Permission denied: cannot run {} as service user umsktmail.".format(path)
+    if path.startswith("/home/") or path.startswith("/root/"):
+        hint += " Home directories are not accessible to the service;"
+    return hint + " copy UMSKT to /usr/local/bin/umskt and update the path (sudo umsktmail-reconfigure)."
+
+
 def handle_message(cfg, msg, allowed, say):
     """Return a reply message, or None if the message is to be deleted unanswered."""
     recipient = email.utils.parseaddr(str(msg.get("From", "")))[1]
@@ -130,10 +138,16 @@ def handle_message(cfg, msg, allowed, say):
             "Please send only the installation ID as the subject: digits, "
             "optionally with hyphens or spaces.")
         return build_reply(cfg, msg, recipient, subject, body)
-    result = subprocess.run(
-        [cfg.get("umskt", "path"), "-i", installation_id],
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        text=True, errors="replace", timeout=120, check=False)
+    umskt = cfg.get("umskt", "path")
+    try:
+        result = subprocess.run(
+            [umskt, "-i", installation_id],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, errors="replace", timeout=120, check=False)
+    except FileNotFoundError:
+        raise RuntimeError("UMSKT not found: {} (check [umskt] path in {})".format(umskt, CONFIG)) from None
+    except PermissionError:
+        raise RuntimeError(access_hint(umskt)) from None
     # An invalid installation ID is a handled user error, not a service failure.
     if result.returncode != 0:
         log.info("UMSKT returned exit code %d for %s; sending its message",

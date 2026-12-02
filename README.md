@@ -2,7 +2,7 @@
 
 Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP beantworten.
 
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **System:** Debian 13 (trixie), Python 3, systemd, debconf  
 **Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; auf GitHub veröffentlicht, nicht live getestet.
 
@@ -15,18 +15,18 @@ Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP bean
 
 ## Download und Installation
 
-Fertiges Paket: [umsktmail_1.0.4_all.deb](https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.4/umsktmail_1.0.4_all.deb) aus dem [Release v1.0.4](https://github.com/arminmoradi96/umsktmail/releases/tag/v1.0.4). Alle Versionen: [Releases](https://github.com/arminmoradi96/umsktmail/releases).
+Fertiges Paket: [umsktmail_1.0.5_all.deb](https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.5/umsktmail_1.0.5_all.deb) aus dem [Release v1.0.5](https://github.com/arminmoradi96/umsktmail/releases/tag/v1.0.5). Alle Versionen: [Releases](https://github.com/arminmoradi96/umsktmail/releases).
 
 ```bash
-wget https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.4/umsktmail_1.0.4_all.deb
-sudo apt install ./umsktmail_1.0.4_all.deb
+wget https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.5/umsktmail_1.0.5_all.deb
+sudo apt install ./umsktmail_1.0.5_all.deb
 ```
 
 ## Paket bauen
 
 ```bash
 bash build-deb.sh
-sudo apt install ./dist/umsktmail_1.0.4_all.deb
+sudo apt install ./dist/umsktmail_1.0.5_all.deb
 ```
 
 Zum erneuten Einrichten:
@@ -49,7 +49,7 @@ sudo journalctl -u umsktmail.service -n 50 --no-pager -l
 - Automatische Nachrichten (Unzustellbarkeitsmeldungen, Abwesenheitsnotizen, Mailinglisten, eigene Adresse) werden ohne Antwort gelöscht. Antworten tragen `Auto-Submitted: auto-replied`. Das verhindert Mailschleifen.
 - Optional: erlaubte Absender in `/etc/umsktmail/allowed_senders.txt` eintragen (eine Adresse oder `@domain` pro Zeile; leer = alle erlaubt).
 - Serverzertifikate werden bei POP3 und STARTTLS geprüft.
-- Der Dienst läuft als eigener Systembenutzer `umsktmail`, nicht als root. Das UMSKT-Programm muss für diesen Benutzer ausführbar sein.
+- Der Dienst läuft als eigener Systembenutzer `umsktmail`, nicht als root. Das UMSKT-Programm muss für diesen Benutzer ausführbar sein. Deshalb nicht in `/home` ablegen (dort hat der Dienst keinen Zugriff), sondern z. B. UMSKT unter `/usr/local/bin/umskt`.
 
 ## Zweck und rechtlicher Hinweis
 

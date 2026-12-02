@@ -1,7 +1,7 @@
 UMSKT-Mail Debian package
 =========================
 
-Install:       sudo apt install ./umsktmail_1.0.4_all.deb
+Install:       sudo apt install ./umsktmail_1.0.5_all.deb
 Reconfigure:   sudo dpkg-reconfigure umsktmail  (or: sudo umsktmail-reconfigure)
 Configuration: /etc/umsktmail/config.ini (mode 0640, root:umsktmail)
 Allowed senders: /etc/umsktmail/allowed_senders.txt (empty = everyone)
@@ -17,5 +17,6 @@ only after the reply was delivered. Automatic messages (bounces,
 out-of-office replies, mailing lists) are deleted without reply.
 
 The service runs as the system user "umsktmail"; the UMSKT executable must
-be executable by that user. Server certificates are verified for POP3 and
+be executable by that user. Do not keep it under /home:
+the service cannot access home directories. Use e.g. /usr/local/bin/umskt. Server certificates are verified for POP3 and
 STARTTLS.
