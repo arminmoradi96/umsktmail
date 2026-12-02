@@ -4,7 +4,7 @@ Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP bean
 
 **Version:** 1.0.4  
 **System:** Debian 13 (trixie), Python 3, systemd, debconf  
-**Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; GitHub-Veröffentlichung vorbereitet, nicht live getestet.
+**Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; auf GitHub veröffentlicht, nicht live getestet.
 
 ## Funktionen
 
@@ -12,6 +12,15 @@ Installations-IDs aus POP3-Betreffzeilen mit UMSKT verarbeiten und per SMTP bean
 - `Date`- und `Message-ID`-Header sowie konfigurierbarer Absendername
 - Automatisierung über `umsktmail.timer` und `umsktmail.service`
 - Konfiguration über Debian debconf (`dpkg-reconfigure umsktmail`)
+
+## Download und Installation
+
+Fertiges Paket: [umsktmail_1.0.4_all.deb](https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.4/umsktmail_1.0.4_all.deb) aus dem [Release v1.0.4](https://github.com/arminmoradi96/umsktmail/releases/tag/v1.0.4). Alle Versionen: [Releases](https://github.com/arminmoradi96/umsktmail/releases).
+
+```bash
+wget https://github.com/arminmoradi96/umsktmail/releases/download/v1.0.4/umsktmail_1.0.4_all.deb
+sudo apt install ./umsktmail_1.0.4_all.deb
+```
 
 ## Paket bauen
 
