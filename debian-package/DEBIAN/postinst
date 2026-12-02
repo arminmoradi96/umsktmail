@@ -1,0 +1,50 @@
+#!/bin/sh
+set -e
+case "$1" in
+ configure)
+    . /usr/share/debconf/confmodule
+    umask 077
+    if ! getent group umsktmail >/dev/null; then addgroup --system umsktmail >/dev/null; fi
+    if ! getent passwd umsktmail >/dev/null; then
+        adduser --system --ingroup umsktmail --home /nonexistent --no-create-home umsktmail >/dev/null
+    fi
+    mkdir -p /etc/umsktmail
+    tmp=$(mktemp /etc/umsktmail/config.ini.XXXXXX)
+    chown root:umsktmail "$tmp"
+    chmod 640 "$tmp"
+    export UMSKT_CONFIG_TARGET="$tmp"
+    for field in language umskt_path pop_host pop_port pop_user pop_pass smtp_host smtp_port smtp_user smtp_pass sender_name starttls; do
+        db_get "umsktmail/$field"
+        export "UMSKT_${field}=$RET"
+    done
+    /usr/bin/python3 - <<'PY'
+import os, configparser
+v=lambda key: os.environ.get("UMSKT_"+key,"")
+old=configparser.ConfigParser(interpolation=None)
+old.read("/etc/umsktmail/config.ini", encoding="utf-8")
+def password(key, section):
+    return v(key) or old.get(section,"password",fallback="")
+c=configparser.ConfigParser(interpolation=None)
+c["general"]={"language": "en" if v("language")=="English" else "de",
+              "sender_name":v("sender_name")}
+c["umskt"]={"path":v("umskt_path")}
+c["pop3"]={"server":v("pop_host"),"port":v("pop_port"),"username":v("pop_user"),"password":password("pop_pass","pop3")}
+c["smtp"]={"server":v("smtp_host"),"port":v("smtp_port"),"username":v("smtp_user"),"password":password("smtp_pass","smtp"),
+           "starttls":"yes" if v("starttls")=="true" else "no"}
+with open(os.environ["UMSKT_CONFIG_TARGET"],"w",encoding="utf-8") as f:
+    c.write(f)
+PY
+    mv -f "$tmp" /etc/umsktmail/config.ini
+    # The service runs as user umsktmail and reads the configuration via its group.
+    chown root:umsktmail /etc/umsktmail
+    chmod 750 /etc/umsktmail
+    # Remove secrets from debconf storage once securely written.
+    # Retain nonsecret values for dpkg-reconfigure.
+    db_set umsktmail/pop_pass '' || true
+    db_set umsktmail/smtp_pass '' || true
+    db_stop
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable --now umsktmail.timer >/dev/null 2>&1 || true
+    ;;
+esac
+exit 0

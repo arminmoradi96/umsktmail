@@ -1,0 +1,70 @@
+Template: umsktmail/language
+Type: select
+Choices: Deutsch, English
+Default: Deutsch
+Description: Setup language:
+ Select the language for setup and runtime messages.
+Description-de.UTF-8: Sprache der Einrichtung:
+ Wählen Sie die Sprache für Einrichtung und Laufzeitmeldungen.
+
+Template: umsktmail/umskt_path
+Type: string
+Default: /usr/local/bin/umskt
+Description: Full path to the UMSKT executable:
+ Specify the already installed UMSKT program.
+Description-de.UTF-8: Vollständiger Pfad zum UMSKT-Programm:
+ Geben Sie den Pfad zum bereits installierten UMSKT-Programm an.
+
+Template: umsktmail/pop_host
+Type: string
+Description: POP3 server hostname:
+Description-de.UTF-8: POP3-Servername:
+
+Template: umsktmail/pop_port
+Type: string
+Default: 995
+Description: POP3 SSL port:
+Description-de.UTF-8: POP3-SSL-Port:
+
+Template: umsktmail/pop_user
+Type: string
+Description: POP3 username:
+Description-de.UTF-8: POP3-Benutzername:
+
+Template: umsktmail/pop_pass
+Type: password
+Description: POP3 password (leave blank to keep the existing one):
+Description-de.UTF-8: POP3-Passwort (leer lassen, um das vorhandene zu behalten):
+
+Template: umsktmail/smtp_host
+Type: string
+Description: SMTP server hostname:
+Description-de.UTF-8: SMTP-Servername:
+
+Template: umsktmail/smtp_port
+Type: string
+Default: 587
+Description: SMTP port:
+Description-de.UTF-8: SMTP-Port:
+
+Template: umsktmail/smtp_user
+Type: string
+Description: SMTP username:
+Description-de.UTF-8: SMTP-Benutzername:
+
+Template: umsktmail/smtp_pass
+Type: password
+Description: SMTP password (leave blank to keep the existing one):
+Description-de.UTF-8: SMTP-Passwort (leer lassen, um das vorhandene zu behalten):
+
+Template: umsktmail/sender_name
+Type: string
+Default: UMSKT-Mail
+Description: Sender display name:
+Description-de.UTF-8: Anzeigename des Absenders:
+
+Template: umsktmail/starttls
+Type: boolean
+Default: true
+Description: Use STARTTLS for SMTP?
+Description-de.UTF-8: STARTTLS für SMTP verwenden?

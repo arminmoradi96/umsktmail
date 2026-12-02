@@ -1,0 +1,11 @@
+Package: umsktmail
+Version: 1.0.4
+Section: mail
+Priority: optional
+Architecture: all
+Maintainer: arminmoradi96 <arminmoradi96@users.noreply.github.com>
+Depends: python3, debconf (>= 1.5), systemd, adduser
+Description: POP3 to UMSKT to SMTP mail processor
+ Polls a POP3 mailbox and replies with the output of an installed UMSKT.
+ Replies only to permitted senders and never to automatic messages
+ (bounces, out-of-office replies), to prevent mail loops.

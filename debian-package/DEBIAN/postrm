@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = purge ]; then
+  rm -f /etc/umsktmail/config.ini
+  rmdir /etc/umsktmail 2>/dev/null || true
+  if command -v debconf-communicate >/dev/null 2>&1; then
+    printf 'PURGE\n' | debconf-communicate umsktmail >/dev/null 2>&1 || true
+  fi
+fi
+systemctl daemon-reload >/dev/null 2>&1 || true
+exit 0

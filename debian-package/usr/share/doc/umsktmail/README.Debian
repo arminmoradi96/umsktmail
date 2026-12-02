@@ -1,0 +1,21 @@
+UMSKT-Mail Debian package
+=========================
+
+Install:       sudo apt install ./umsktmail_1.0.4_all.deb
+Reconfigure:   sudo dpkg-reconfigure umsktmail  (or: sudo umsktmail-reconfigure)
+Configuration: /etc/umsktmail/config.ini (mode 0640, root:umsktmail)
+Allowed senders: /etc/umsktmail/allowed_senders.txt (empty = everyone)
+Status:        systemctl status umsktmail.timer
+Logs:          journalctl -u umsktmail.service
+
+The subject line must contain only the installation ID (digits, optionally
+with hyphens or spaces; a leading "Re:"/"AW:" is ignored). Other subjects
+receive a short help text and UMSKT is not called.
+
+Up to 20 messages are processed per run, oldest first. A message is deleted
+only after the reply was delivered. Automatic messages (bounces,
+out-of-office replies, mailing lists) are deleted without reply.
+
+The service runs as the system user "umsktmail"; the UMSKT executable must
+be executable by that user. Server certificates are verified for POP3 and
+STARTTLS.

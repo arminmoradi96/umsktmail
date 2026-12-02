@@ -1,0 +1,17 @@
+[Unit]
+Description=UMSKT-Mail POP3 processor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=umsktmail
+Group=umsktmail
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/lib/umsktmail/umsktmail.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
